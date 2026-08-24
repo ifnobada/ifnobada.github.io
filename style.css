@@ -1,0 +1,822 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at top, #ffd9ec, transparent 40%),
+        linear-gradient(135deg, #fff0f7, #ffd6e9, #fff5fa);
+
+    color: #6d3150;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   PEMBUKA
+========================= */
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    position: relative;
+    z-index: 5;
+}
+
+.opening-content {
+    text-align: center;
+    max-width: 650px;
+}
+
+.sparkle {
+    font-size: 28px;
+    margin-bottom: 15px;
+    animation: sparkle 2s infinite;
+}
+
+.opening-content h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    color: #d63384;
+    margin-bottom: 15px;
+    text-shadow: 0 4px 15px rgba(214, 51, 132, 0.2);
+}
+
+.opening-content p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.small-text {
+    font-size: 14px !important;
+    margin-top: 8px;
+    color: #9c5777;
+}
+
+
+/* =========================
+   KOTAK SURAT
+========================= */
+
+.envelope {
+    width: 280px;
+    height: 190px;
+    margin: 45px auto 15px;
+
+    position: relative;
+
+    background: linear-gradient(
+        135deg,
+        #ff8fbd,
+        #ffb6d5
+    );
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 20px 40px rgba(196, 50, 110, 0.3),
+        inset 0 0 20px rgba(255,255,255,0.4);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+    animation: floating 3s ease-in-out infinite;
+}
+
+.envelope:hover {
+    transform: scale(1.07) rotate(-2deg);
+
+    box-shadow:
+        0 25px 55px rgba(196, 50, 110, 0.4);
+}
+
+.envelope:active {
+    transform: scale(0.95);
+}
+
+
+/* Lipatan amplop */
+
+.envelope-top {
+    position: absolute;
+
+    width: 0;
+    height: 0;
+
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 100px solid #ff72a9;
+
+    top: 0;
+    left: 0;
+
+    z-index: 2;
+}
+
+
+/* Surat kecil */
+
+.letter-icon {
+    position: absolute;
+
+    left: 50%;
+    top: 45%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 60px;
+
+    z-index: 5;
+
+    filter:
+        drop-shadow(0 5px 8px rgba(0,0,0,0.15));
+
+    animation: heartbeat 1.5s infinite;
+}
+
+.envelope-text {
+    position: absolute;
+
+    width: 100%;
+
+    bottom: 18px;
+
+    text-align: center;
+
+    z-index: 6;
+
+    color: white;
+}
+
+.envelope-text span {
+    display: block;
+
+    font-weight: bold;
+
+    font-size: 17px;
+
+    letter-spacing: 2px;
+}
+
+.envelope-text small {
+    font-size: 11px;
+}
+
+.click-hint {
+    color: #d63384;
+    font-weight: bold;
+    animation: blink 1.5s infinite;
+}
+
+
+/* =========================
+   HALAMAN SURAT
+========================= */
+
+.letter-page {
+    min-height: 100vh;
+
+    padding: 70px 20px 100px;
+
+    position: relative;
+    z-index: 4;
+}
+
+.hidden {
+    display: none;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+.title-area {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.title-area h1 {
+    font-size: clamp(30px, 6vw, 50px);
+    color: #d63384;
+}
+
+.title-area p {
+    margin-top: 10px;
+    color: #8f536e;
+}
+
+.mini-heart {
+    font-size: 35px;
+}
+
+
+/* =========================
+   KERTAS SURAT
+========================= */
+
+.letter-card {
+    position: relative;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.96),
+            rgba(255,247,251,0.96)
+        );
+
+    padding: 55px clamp(25px, 6vw, 70px);
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 20px 60px rgba(180, 56, 110, 0.18);
+
+    border: 2px solid #ffd1e4;
+
+    line-height: 1.9;
+
+    font-size: 17px;
+
+    overflow: hidden;
+}
+
+.letter-card::before {
+    content: "💕";
+
+    position: absolute;
+
+    top: 15px;
+    left: 20px;
+
+    font-size: 30px;
+
+    transform: rotate(-15deg);
+}
+
+.letter-card::after {
+    content: "🌸";
+
+    position: absolute;
+
+    bottom: 15px;
+    right: 20px;
+
+    font-size: 35px;
+
+    transform: rotate(15deg);
+}
+
+.stamp {
+    position: absolute;
+
+    right: 30px;
+    top: 25px;
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ffe0ed;
+
+    font-size: 30px;
+
+    transform: rotate(12deg);
+}
+
+.greeting {
+    font-size: 24px;
+    font-weight: bold;
+    color: #d63384;
+}
+
+.letter-card p {
+    margin-bottom: 18px;
+}
+
+.highlight {
+    text-align: center;
+
+    color: #d63384;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    padding: 15px;
+
+    background: #fff0f6;
+
+    border-radius: 15px;
+}
+
+.big-message {
+    text-align: center;
+
+    color: #d63384;
+
+    font-size: 22px;
+
+    font-weight: bold;
+}
+
+.signature {
+    text-align: right;
+
+    margin-top: 30px;
+
+    color: #8d4967;
+}
+
+
+/* =========================
+   GALERI
+========================= */
+
+.gallery-section {
+    margin-top: 80px;
+
+    text-align: center;
+}
+
+.gallery-section h2 {
+    color: #d63384;
+
+    font-size: 35px;
+
+    margin-bottom: 8px;
+}
+
+.gallery-subtitle {
+    margin-bottom: 30px;
+}
+
+.gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 20px;
+}
+
+.photo-card {
+    background: white;
+
+    padding: 10px;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 12px 30px rgba(185, 54, 110, 0.16);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+
+    overflow: hidden;
+}
+
+.photo-card:hover {
+    transform:
+        translateY(-10px)
+        rotate(2deg);
+
+    box-shadow:
+        0 20px 40px rgba(185, 54, 110, 0.25);
+}
+
+.photo-card:nth-child(even):hover {
+    transform:
+        translateY(-10px)
+        rotate(-2deg);
+}
+
+.photo-card img {
+    width: 100%;
+
+    height: 230px;
+
+    object-fit: cover;
+
+    border-radius: 13px;
+
+    display: block;
+}
+
+.photo-card span {
+    display: block;
+
+    padding: 12px 5px 5px;
+
+    color: #c73579;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   PENUTUP
+========================= */
+
+.ending {
+    text-align: center;
+
+    margin-top: 90px;
+
+    padding: 60px 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.9),
+            rgba(255,225,238,0.9)
+        );
+
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 50px rgba(190, 60, 115, 0.15);
+}
+
+.heart-animation {
+    font-size: 70px;
+
+    animation:
+        heartbeat 1.2s infinite;
+}
+
+.ending h2 {
+    color: #d63384;
+
+    font-size: clamp(27px, 5vw, 42px);
+
+    margin: 20px 0;
+}
+
+.ending h3 {
+    color: #d63384;
+
+    font-size: 35px;
+
+    margin: 10px 0;
+}
+
+.ending-text {
+    max-width: 600px;
+
+    margin: 20px auto;
+
+    line-height: 1.8;
+}
+
+.final-hearts {
+    font-size: 25px;
+
+    margin: 25px 0;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.back-button {
+    border: none;
+
+    padding: 14px 25px;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff5c9d,
+            #d63384
+        );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(214, 51, 132, 0.3);
+
+    transition: 0.3s;
+}
+
+.back-button:hover {
+    transform: scale(1.06);
+}
+
+
+/* =========================
+   MUSIK
+========================= */
+
+.music-button {
+    position: fixed;
+
+    right: 22px;
+    bottom: 22px;
+
+    width: 60px;
+    height: 60px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff72aa,
+            #d63384
+        );
+
+    color: white;
+
+    font-size: 26px;
+
+    cursor: pointer;
+
+    z-index: 100;
+
+    box-shadow:
+        0 10px 30px rgba(214, 51, 132, 0.4);
+
+    animation: musicPulse 2s infinite;
+}
+
+.music-status {
+    position: fixed;
+
+    right: 90px;
+    bottom: 30px;
+
+    background: white;
+
+    padding: 10px 16px;
+
+    border-radius: 20px;
+
+    color: #d63384;
+
+    font-size: 13px;
+
+    box-shadow:
+        0 5px 20px rgba(0,0,0,0.1);
+
+    z-index: 100;
+
+    opacity: 0;
+
+    transform: translateX(10px);
+
+    transition: 0.4s;
+}
+
+.music-status.show {
+    opacity: 1;
+
+    transform: translateX(0);
+}
+
+
+/* =========================
+   BUNGA & KELopak
+========================= */
+
+.flowers {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.flowers::before {
+    content:
+        "🌸 🌷 🌺 🌸 🌹 🌷 🌸 🌺";
+
+    position: absolute;
+
+    bottom: -10px;
+
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 45px;
+
+    letter-spacing: 25px;
+
+    animation:
+        flowersMove 4s ease-in-out infinite;
+}
+
+.petals {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+.petals::before,
+.petals::after {
+    content:
+        "🌸 💗 🌸 💕 🌷 💗 🌸 🌺 💕 🌸";
+
+    position: absolute;
+
+    top: -50px;
+
+    left: 0;
+
+    width: 100%;
+
+    font-size: 25px;
+
+    word-spacing: 45px;
+
+    animation:
+        falling 12s linear infinite;
+}
+
+.petals::after {
+    animation-delay: -6s;
+
+    opacity: 0.6;
+}
+
+
+/* =========================
+   ANIMASI
+========================= */
+
+@keyframes floating {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes heartbeat {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+@keyframes sparkle {
+
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+}
+
+@keyframes blink {
+
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+@keyframes musicPulse {
+
+    0%, 100% {
+        box-shadow:
+            0 10px 30px rgba(214, 51, 132, 0.4);
+    }
+
+    50% {
+        box-shadow:
+            0 10px 45px rgba(214, 51, 132, 0.7);
+    }
+}
+
+@keyframes flowersMove {
+
+    0%, 100% {
+        transform: translateX(-20px)
+                   rotate(-2deg);
+    }
+
+    50% {
+        transform: translateX(20px)
+                   rotate(2deg);
+    }
+}
+
+@keyframes falling {
+
+    0% {
+        transform:
+            translateY(-100px)
+            rotate(0deg);
+    }
+
+    100% {
+        transform:
+            translateY(110vh)
+            rotate(360deg);
+    }
+}
+
+
+/* =========================
+   RESPONSIVE HP
+========================= */
+
+@media (max-width: 600px) {
+
+    .screen {
+        padding: 20px;
+    }
+
+    .envelope {
+        width: 250px;
+        height: 170px;
+    }
+
+    .envelope-top {
+        border-left-width: 125px;
+        border-right-width: 125px;
+        border-top-width: 90px;
+    }
+
+    .letter-icon {
+        font-size: 50px;
+    }
+
+    .letter-card {
+        padding: 45px 22px;
+        font-size: 15px;
+    }
+
+    .stamp {
+        width: 50px;
+        height: 50px;
+        font-size: 22px;
+    }
+
+    .photo-card img {
+        height: 250px;
+    }
+
+    .music-button {
+        width: 55px;
+        height: 55px;
+        right: 15px;
+        bottom: 15px;
+    }
+
+    .music-status {
+        display: none;
+    }
+
+}
